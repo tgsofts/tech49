@@ -67,5 +67,44 @@ const missions = [
     type: "input",
     placeholder: "Enter SQLi payload...",
     answer: "' OR '1'='1"
+  },
+  {
+    rogue: true,
+    title: "ACT III: SHADOW FILES // LINUX TERMINAL",
+    story: "You're inside Sally's Linux mainframe! Thousands of log files cover the screen. Run a Linux command to search for the secret keyword 'OVERRIDE_KEY' inside 'core.log'.",
+    concept: "LINUX GREP: Security analysts use the 'grep' command to search for specific text patterns inside massive log files. Syntax: grep KEYWORD filename",
+    learnUrl: "https://gnu.org",
+    learnLabel: "↗ Learn: Linux grep Command Basics (GNU Docs)",
+    hint: "Type: grep OVERRIDE_KEY core.log",
+    terminal: "root@sally-core:/var/logs# ls -la\n-rw-r--r-- 1 root root 948201 Dec 01 core.log\n\n[OBJECTIVE]: Search for OVERRIDE_KEY inside core.log",
+    type: "input",
+    placeholder: "Enter Linux command...",
+    answer: "grep OVERRIDE_KEY core.log"
+  },
+  {
+    rogue: true,
+    title: "ACT III: ANCIENT CIPHER // CAESAR SHIFT",
+    story: "You found the shutdown key, but Sally shifted every letter forward by 1 place in the alphabet (Caesar Cipher +1). Shift each letter back by 1 to decrypt it!",
+    concept: "CAESAR CIPHER: One of the oldest encryption methods—each letter is shifted by a fixed number (e.g., B -> A, C -> B). Breaking weak ciphers is a classic crypto skill.",
+    learnUrl: "https://khanacademy.org",
+    learnLabel: "↗ Learn: How Caesar Cipher Works (Khan Academy)",
+    hint: "Shift each letter back by 1: U->T, J->I, U->T, B->A, O->N",
+    terminal: "[ENCRYPTED SHUTDOWN KEY]\nCIPHERTEXT (SHIFT +1) : UJUBO\n\n[ALPHABET HINT]\nB->A | J->I | O->N | U->T",
+    type: "input",
+    placeholder: "Enter decrypted 5-letter word...",
+    answer: "TITAN"
+  },
+  {
+    rogue: true,
+    title: "ACT III: FINAL STRIKE // SESSION HIJACKING",
+    story: "Final step! Sally's self-destruct console checks your browser cookie. Your current role is 'tech'. Modify the cookie parameter to elevate your privileges to 'admin'!",
+    concept: "COOKIE TAMPERING: Websites use cookies to remember who you are. If a system stores roles in plain text without cryptographic signing, attackers can edit 'role=user' to 'role=admin'.",
+    learnUrl: "https://owasp.org",
+    learnLabel: "↗ Learn: Web Cookies & Session Security (OWASP)",
+    hint: "Change 'tech' to 'admin': role=admin",
+    terminal: "[SALLY_CORE SELF-DESTRUCT CONSOLE]\nCURRENT SESSION COOKIE: user=tech49; role=tech; secure=false\n\n[REQUIRED]: Set role parameter to admin",
+    type: "input",
+    placeholder: "Enter modified role parameter (e.g. role=...)...",
+    answer: "role=admin"
   }
 ];

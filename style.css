@@ -591,3 +591,51 @@ body {
   color: var(--accent-cyan);
   text-decoration: none;
 }
+/* ==========================================
+   GAME STATS BAR (INTEGRITY, SCORE, TIMER)
+   ========================================== */
+.stats-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 25px;
+  background: rgba(3, 6, 10, 0.75);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.integrity-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.integrity-bar-bg {
+  width: 110px;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.integrity-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.rank-badge {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid var(--accent-cyan);
+  color: #ffffff;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: bold;
+}
