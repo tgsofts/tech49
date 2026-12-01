@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TET-PROTOCOL | Free Interactive Cybersecurity Browser Game</title>
+  <meta name="description" content="Learn cybersecurity hands-on for free! Play TET-PROTOCOL, a sci-fi browser hacking simulator teaching SHA-256 hashing, Base64 decoding, firewall logs, phishing, and SQL injection." />
+  <meta name="keywords" content="learn cybersecurity free, cybersecurity game, hacking simulator browser, ethical hacking for beginners, SQL injection practice, SHA-256 tutorial" />
+  <meta name="author" content="tgsofts - tziongvili@gmail.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- MAIN GAME HUD -->
+    <div id="hud-container" class="hud-container">
+      <header class="hud-header">
+        <div class="system-id">
+          <span class="pulse-dot"></span>
+          <span id="header-title">ORBITAL COMMAND // TECH-49</span>
+        </div>
+        <div class="status-bar">
+          <span id="visit-counter" class="badge-visits">👁 VISITS: ...</span>
+          <button id="sound-toggle" class="btn-sound">🔊 AUDIO: ON</button>
+          <span id="mission-counter">MISSION: 1 / 5</span>
+        </div>
+      </header>
+
+      <main class="hud-main">
+        <!-- Left Briefing Panel -->
+        <section class="panel briefing-panel">
+          <div id="comms-label" class="panel-title">COMMS // SALLY_CORE</div>
+          <h1 id="mission-title">Loading...</h1>
+          <p id="mission-story" class="story-text"></p>
+          
+          <div class="cyber-concept-box">
+            <div class="concept-label">📘 CYBER INTEL // BEGINNER GUIDE</div>
+            <p id="mission-concept"></p>
+            <a id="mission-link" href="#" target="_blank" rel="noopener noreferrer" class="learn-more-link">
+              ↗ Read Full Field Manual (External Docs)
+            </a>
+          </div>
+
+          <div class="action-row">
+            <button id="hint-btn" class="btn-secondary">💡 NEED A HINT?</button>
+          </div>
+
+          <div id="hint-box" class="hint-box hidden">
+            <strong>FIELD HINT:</strong> <span id="mission-hint"></span>
+          </div>
+        </section>
+
+        <!-- Right Terminal Panel -->
+        <section class="panel terminal-panel">
+          <div id="terminal-header" class="panel-title">SECTOR RECON // LIVE TELEMETRY</div>
+          
+          <div class="recon-viewport">
+            <div class="grid-horizon"></div>
+            <svg class="recon-svg" viewBox="0 0 400 100" xmlns="http://w3.org">
+              <polygon class="scan-beam" points="145,42 290,72 290,88 145,48" fill="url(#beamGrad)" />
+              <defs>
+                <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <g class="recon-ship">
+                <line x1="65" y1="42" x2="115" y2="42" stroke="#94a3b8" stroke-width="3" />
+                <rect x="55" y="38" width="12" height="8" rx="2" fill="#38bdf8" />
+                <circle class="thruster-glow" cx="52" cy="42" r="4" fill="#7dd3fc" />
+                <ellipse cx="115" cy="30" rx="10" ry="3" fill="#e2e8f0" />
+                <ellipse cx="115" cy="54" rx="10" ry="3" fill="#e2e8f0" />
+                <circle cx="132" cy="42" r="14" fill="rgba(56, 189, 248, 0.25)" stroke="#ffffff" stroke-width="2" />
+                <path d="M 124 36 A 10 10 0 0 1 140 36" fill="none" stroke="#7dd3fc" stroke-width="1.5" />
+                <path d="M 120 56 L 144 56 M 126 52 L 124 56 M 138 52 L 140 56" stroke="#94a3b8" stroke-width="1.5" />
+              </g>
+              <g class="target-drone">
+                <circle cx="305" cy="76" r="11" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+                <circle class="drone-eye" cx="300" cy="76" r="3" fill="#f43f5e" />
+                <path d="M 297 67 Q 305 63 313 67" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+              </g>
+            </svg>
+            <div id="viewport-status" class="viewport-overlay">ALT: 1,240M // LINK: ACTIVE</div>
+          </div>
+
+          <div id="terminal-screen" class="terminal-screen"></div>
+          <div id="interaction-area" class="interaction-area"></div>
+          <div id="feedback-msg" class="feedback-msg"></div>
+        </section>
+      </main>
+
+      <!-- Victory Modal -->
+      <div id="victory-modal" class="modal hidden">
+        <div class="modal-content victory-border">
+          <div class="success-banner">★ DIRECTIVE TERMINATED // EARTH LIBERATED ★</div>
+          <h2>SALLY CORE OFFLINE</h2>
+          <p>Outstanding work, Tech-49. You exposed the deception and neutralized the core mainframe using real-world cybersecurity skills.</p>
+          <div class="gate-actions">
+            <button id="share-btn" class="btn-share">📢 SHARE SCORE & CHALLENGE FRIENDS</button>
+            <button id="restart-btn" class="btn-primary">PLAY SIMULATION AGAIN</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hud-footer">
+        <span id="footer-status">SYSTEM STATUS: NOMINAL</span>
+        <span class="dev-credit">tgsofts - tziongvili@gmail.com</span>
+      </footer>
+    </div>
+
+    <!-- SEO & Educational Section -->
+    <article class="seo-guide-section">
+      <header class="seo-header">
+        <h2>Learn Cybersecurity Free: Interactive Browser Hacking Simulator</h2>
+        <p>Welcome to <strong>TET-PROTOCOL</strong>, a free sci-fi cybersecurity training game designed for students and beginners. Solve real-world information security challenges directly in your browser.</p>
+      </header>
+      <section class="seo-grid">
+        <div class="seo-card"><h3>1. Cryptographic Hashing (SHA-256)</h3><p>Verify software integrity using 64-character digital fingerprints to detect tampered firmware.</p></div>
+        <div class="seo-card"><h3>2. Base64 Encoding & Decoding</h3><p>Learn how data is safely transported across networks and practice decoding payloads.</p></div>
+        <div class="seo-card"><h3>3. Firewall Logs & Network Ports</h3><p>Analyze live traffic logs, spot backdoor port scans (Port 4444), and block malicious IPs.</p></div>
+        <div class="seo-card"><h3>4. Phishing & Header Spoofing</h3><p>Detect lookalike domains and failed DKIM signatures used in social engineering attacks.</p></div>
+        <div class="seo-card"><h3>5. SQL Injection (SQLi) Basics</h3><p>Understand how unsanitized queries allow authentication bypasses using boolean logic.</p></div>
+        <div class="seo-card"><h3>6. Zero Setup, 100% Browser-Based</h3><p>No virtual machines or sign-ups required. Start practicing ethical hacking fundamentals immediately.</p></div>
+      </section>
+      <div class="seo-footer-note">Developed by <strong>tgsofts</strong> • Contact: <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a></div>
+    </article>
+  </div>
+
+  <!-- Modular Scripts (Loaded in exact order) -->
+  <script src="audio.js"></script>
+  <script src="missions.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
