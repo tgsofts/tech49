@@ -1,9 +1,11 @@
 async function updateGlobalVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   try {
-    const res = await fetch("https://counterapi.dev");
+    // Fast, reliable global counter for GitHub Pages
+    const res = await fetch("https://jasoncameron.dev");
+    if (!res.ok) throw new Error("Counter unavailable");
     const data = await res.json();
-    counterEl.textContent = "👁 OPERATIVES: " + data.count.toLocaleString();
+    counterEl.textContent = "👁 OPERATIVES: " + data.value.toLocaleString();
   } catch (e) {
     let local = parseInt(localStorage.getItem("tet_visits") || "1", 10) + 1;
     localStorage.setItem("tet_visits", local);
