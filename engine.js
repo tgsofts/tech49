@@ -120,7 +120,9 @@ function loadMission(i) {
     const check = () => {
       const u = inp.value.trim().replace(/\s+/g, " ");
       const a = m.answer.trim().replace(/\s+/g, " ");
-      const isMatch = m.answer.startsWith("grep") ? u === a : u.toUpperCase() === a.toUpperCase();
+      const isMatch = m.answer.startsWith("grep") || m.answer.startsWith("kill")
+        ? u === a
+        : u.toUpperCase() === a.toUpperCase();
       isMatch
         ? winStep("ACCESS GRANTED: Exploit successful. Advancing...")
         : failStep("ACCESS DENIED: Invalid payload. Check the guide and try again.");
