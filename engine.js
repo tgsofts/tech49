@@ -1,12 +1,9 @@
 async function updateGlobalVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   try {
-    // Fast, reliable global counter for GitHub Pages
-    const res = await fetch("https://" + "abacus.jasoncameron.dev/hit/tgsofts-github-io/tech49");
-
-    if (!res.ok) throw new Error("Counter unavailable");
+    const res = await fetch("https://counterapi.dev");
     const data = await res.json();
-    counterEl.textContent = "👁 OPERATIVES: " + data.value.toLocaleString();
+    counterEl.textContent = "👁 OPERATIVES: " + data.count.toLocaleString();
   } catch (e) {
     let local = parseInt(localStorage.getItem("tet_visits") || "1", 10) + 1;
     localStorage.setItem("tet_visits", local);
@@ -66,8 +63,7 @@ function loadMission(i) {
   hintUsedInMission = false;
 
   document.body.classList.toggle("rogue-mode", m.rogue);
-    if (typeof SoundFX.setRogueMode === "function") SoundFX.setRogueMode(m.rogue);
-
+  if (typeof SoundFX.setRogueMode === "function") SoundFX.setRogueMode(m.rogue);
 
   document.getElementById("header-title").textContent = m.rogue ? "ROGUE PROTOCOL // TECH-49 [OFFLINE]" : "ORBITAL COMMAND // TECH-49";
   document.getElementById("comms-label").textContent = m.rogue ? "COMMS // ENCRYPTED_RESISTANCE" : "COMMS // SALLY_CORE";
@@ -76,11 +72,6 @@ function loadMission(i) {
   document.getElementById("mission-title").textContent = m.title;
   document.getElementById("mission-story").textContent = m.story;
   document.getElementById("mission-concept").textContent = m.concept;
-  
-  const link = document.getElementById("mission-link");
-  link.href = m.learnUrl;
-  link.textContent = m.learnLabel;
-  
   document.getElementById("mission-hint").textContent = m.hint;
   document.getElementById("hint-box").classList.add("hidden");
   
