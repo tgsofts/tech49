@@ -2,7 +2,8 @@ async function updateGlobalVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   try {
     // Fast, reliable global counter for GitHub Pages
-    const res = await fetch("https://jasoncameron.dev");
+    const res = await fetch("https://" + "abacus.jasoncameron.dev/hit/tgsofts-github-io/tech49");
+
     if (!res.ok) throw new Error("Counter unavailable");
     const data = await res.json();
     counterEl.textContent = "👁 OPERATIVES: " + data.value.toLocaleString();
@@ -11,7 +12,7 @@ async function updateGlobalVisitCounter() {
     localStorage.setItem("tet_visits", local);
     counterEl.textContent = "👁 LOCAL RUNS: " + local;
   }
-}}
+}
 
 // Game State
 let idx = 0;
